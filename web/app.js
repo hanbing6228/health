@@ -4,6 +4,10 @@
   } else if (window.matchMedia('(display-mode: standalone)').matches) {
     document.body.classList.add('standalone-pwa');
   }
+  var back = document.getElementById('portalBack');
+  if (back && /health-ios\.vercel\.app$/i.test(location.hostname)) {
+    back.style.display = 'none';
+  }
 })();
 
 function go(s) {
