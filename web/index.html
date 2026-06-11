@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#eef5fe">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="溯 SÙ">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>溯 SÙ · 个人健康叙事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="portal-back-link" href="/">‹ 宝盒</a>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="statusbar">
+    <span id="clock">21:42</span>
+    <div class="r">
+      <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1d2a3d"/><rect x="5" y="4.5" width="3" height="7.5" rx="1" fill="#1d2a3d"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#1d2a3d"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1d2a3d" opacity=".3"/></svg>
+      <svg width="17" height="12" viewBox="0 0 17 12" aria-hidden="true"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l-1.4 1.5C12 5.3 10.3 4.6 8.5 4.6S5 5.3 3.9 6.4L2.5 4.9C4.1 3.4 6.2 2.5 8.5 2.5z" fill="#1d2a3d"/><path d="M8.5 6.2c1.3 0 2.5.5 3.4 1.3l-1.5 1.5c-.5-.5-1.2-.8-1.9-.8s-1.4.3-1.9.8L5.1 7.5c.9-.8 2.1-1.3 3.4-1.3z" fill="#1d2a3d"/><circle cx="8.5" cy="10.3" r="1.3" fill="#1d2a3d"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x="1" y="1" width="22" height="11" rx="3" fill="none" stroke="#1d2a3d" stroke-opacity=".4"/><rect x="24" y="4.5" width="2" height="4" rx="1" fill="#1d2a3d" fill-opacity=".4"/><rect x="2.5" y="2.5" width="14" height="8" rx="1.6" fill="#1d2a3d"/></svg>
+    </div>
+  </div>
+  <div class="scroll" id="scroll">
+
+  <section class="screen active" id="s-today">
+    <div class="apphead">
+      <div>
+        <div class="eyebrow">溯 SÙ · 今日身体</div>
+        <h1>6月10日 周三</h1>
+        <div class="sub">PT 日 · Dexcom 在线 · 已同步 Apple Health</div>
+      </div>
+      <button class="headbtn" type="button" onclick="openReport('daily')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 3v4a1 1 0 001 1h4"/><path d="M5 3h9l5 5v11a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z"/></svg>
+        报告
+      </button>
+    </div>
+    <div class="card tight">
+      <div class="narr">
+        <div class="by"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5 10.1 7.6z"/></svg>Claude 叙事 · 基于你今天的数据</div>
+        <p>今天午餐后你在第 13 分钟就出门走了——血糖峰压在 <b>134</b>，比你久坐的日子低了约 22。晚餐减半，夜里血糖一直平。这是顺的一天，神经系统也在往恢复方向走。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div class="t"><span class="dot" style="background:var(--blue-500)"></span>今日血糖故事</div>
+        <div class="x">Dexcom · 6:00–23:00</div>
+      </div>
+      <div class="gwrap">
+        <div class="glabels"><span>180</span><span style="color:var(--warn)">140 目标</span><span>70</span></div>
+        <svg id="gchart" viewBox="0 0 340 168" width="100%" style="display:block;margin-top:-14px" role="img" aria-label="今日血糖曲线"></svg>
+      </div>
+      <div class="mealrow">
+        <div class="meal"><span>🍳</span><b>7:30</b> 早餐·峰116</div>
+        <div class="meal"><span>🧀</span><b>10:30</b> 加餐·平</div>
+        <div class="meal"><span>🥗</span><b>12:30</b> 午餐·峰134</div>
+        <div class="meal walk"><span>🚶</span><b>12:43</b> 走15min ✓</div>
+        <div class="meal"><span>🍽️</span><b>18:30</b> 晚餐·峰128</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div class="t"><span class="dot" style="background:var(--good)"></span>行为 → 身体 账本</div></div>
+      <div class="ledger">
+        <div class="lcol">
+          <div class="col-h">我做了什么</div>
+          <div class="lrow"><span class="tm">07:30</span> 早餐 蛋+牛油果+三文鱼</div>
+          <div class="lrow"><span class="tm">12:30</span> 午餐 蔬菜→蛋白，无米饭</div>
+          <div class="lrow hit"><span class="tm">12:43</span> <b>餐后13分钟走路</b> ✓</div>
+          <div class="lrow"><span class="tm">18:30</span> 晚餐 午餐一半量</div>
+          <div class="lrow"><span class="tm">20:00</span> PT 周三组（Clamshell等）</div>
+          <div class="lrow"><span class="tm">22:00</span> 香薰 + 红光</div>
+        </div>
+        <div class="lcol r">
+          <div class="col-h">身体怎样</div>
+          <div class="lrow">早餐峰 <span class="res">116</span> · 达峰 +45min</div>
+          <div class="lrow hit">午餐峰 <span class="res">134</span> ✓ &lt;140</div>
+          <div class="lrow">达峰 +52min · 回基线快</div>
+          <div class="lrow">晚餐峰 <span class="res">128</span> · 夜间平稳</div>
+          <div class="lrow">PT 依从 <span class="res">3/3</span> 本周</div>
+          <div class="lrow">预测今晚 HRV 偏高 ↑</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div class="t"><span class="dot" style="background:var(--blue-300)"></span>今日指标</div><div class="x">对比你的28天基线</div></div>
+      <div class="strip">
+        <div class="metric"><div class="v">73<small>%</small></div><div class="k">TIR &lt;140</div><div class="d up">▲ 比上周 +6%</div></div>
+        <div class="metric"><div class="v">58<small>bpm</small></div><div class="k">静息心率</div><div class="d up">▼ 基线 -4</div></div>
+        <div class="metric"><div class="v">8.4<small>k</small></div><div class="k">步数</div><div class="d flat">≈ 平日</div></div>
+      </div>
+    </div>
+    <div class="feed" style="margin-top:2px">
+      <div class="top"><h3>今日浮现的一个模式</h3><span class="badge L2">L2 个人相关</span></div>
+      <div class="body">午餐后 <b>12–15 分钟内</b>开始走路的日子，血糖峰平均低 <b>22 mg/dL</b>（你的数据：走路日 n=14 峰中位 136；久坐日 n=9 峰中位 158）。这是相关、非因果——可能混杂：走路日午餐碳水也偏低。</div>
+      <div class="meta"><span class="tag">效应 −22 mg/dL</span><span class="tag">n=14 vs 9</span><span class="tag">置信 ★★★☆☆</span></div>
+      <button class="act" type="button" onclick="go('experiments')">⚗️ 升级为 n-of-1 实验 →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-patterns">
+    <div class="apphead">
+      <div><div class="eyebrow">关联发现</div><h1>模式流</h1><div class="sub">本地算出 · Claude 写成人话</div></div>
+    </div>
+    <div class="feed">
+      <div class="top"><h3>餐后早走路 → 午餐峰下降</h3><span class="badge L4">L4 数据+文献</span></div>
+      <div class="body">你的数据 + 文献方向一致。你身上：餐后12分钟内走路使午餐峰 <b>↓18 mg/dL</b>（n-of-1 已验证）。文献：Manohar 2012 显示餐后步行使血糖曲线下面积大致减半，且<b>达峰前</b>开始活动收益最大。</div>
+      <div class="meta"><span class="tag">已验证 ✓</span><span class="tag">你 + 群体证据</span></div>
+    </div>
+    <div class="feed">
+      <div class="top"><h3>晚练（&gt;19:00）→ 当晚 HRV 偏低</h3><span class="badge L2">L2 个人相关</span></div>
+      <div class="body">晚于 19 点训练的夜里，你的睡眠期 HRV 平均 <b>低 8%</b>，静息心率高 3bpm（n=11 vs 18）。滞后效应出现在当晚，次日恢复。</div>
+      <div class="meta"><span class="tag">滞后 当晚</span><span class="tag">n=11 vs 18</span><span class="tag">置信 ★★★☆☆</span></div>
+      <button class="act" type="button" onclick="go('experiments')">⚗️ 验证：把训练提前到 17 点 →</button>
+    </div>
+    <div class="feed">
+      <div class="top"><h3>晚餐偏晚 → 次晨空腹血糖偏高</h3><span class="badge L2">L2 个人相关</span></div>
+      <div class="body">晚餐晚于 19:00 的次日清晨，空腹血糖平均 <b>+6 mg/dL</b>（n=13 vs 21）。你的协议本就建议 18:30 晚餐——数据支持它。</div>
+      <div class="meta"><span class="tag">滞后 次晨</span><span class="tag">n=13 vs 21</span><span class="tag">置信 ★★★★☆</span></div>
+    </div>
+    <div class="feed">
+      <div class="top"><h3>Mindfulness ≥10min → 当晚深睡变多</h3><span class="badge L3">L3 已验证</span></div>
+      <div class="body">睡前正念 ≥10 分钟的夜晚，深睡平均 <b>+12 分钟</b>（小实验 9 晚，配对 p≈0.03）。在你身上稳定。</div>
+      <div class="meta"><span class="tag">深睡 +12min</span><span class="tag">9 晚</span></div>
+    </div>
+    <div class="feed">
+      <div class="top"><h3>周三 PT 后 → 次日步数更高</h3><span class="badge L1">L1 仅观察</span></div>
+      <div class="body">PT 日的次日你步数平均更高（描述性，样本少，未做控制）。先记着，攒够数据再说。</div>
+      <div class="meta"><span class="tag">观察中</span><span class="tag">攒数据</span></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-experiments">
+    <div class="apphead">
+      <div><div class="eyebrow">n-of-1 实验</div><h1>把猜想变证据</h1><div class="sub">你是自己的对照组</div></div>
+    </div>
+    <div class="exp-hero">
+      <div class="lab">进行中 · 随机化</div>
+      <h2>午餐后走路时机</h2>
+      <div class="desc">随机分配：餐后12分钟内走15min &nbsp;vs&nbsp; 久坐。测对午餐峰的影响。</div>
+      <div class="prog"><i style="width:70%"></i></div>
+      <div class="pmeta"><span>第 7 / 10 天</span><span>再 3 天出结论</span></div>
+      <div class="result">
+        <div class="rbox"><div class="rv">−18<span style="font-size:13px"> mg/dL</span></div><div class="rk">目前峰值差（95% CI 9–27）</div></div>
+        <div class="rbox"><div class="rv">8 / 3</div><div class="rk">达标天数 实验 vs 对照</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div class="t">实验台</div><div class="x">已验证 / 排队</div></div>
+      <div class="explist">
+        <div class="row"><div class="ic ok">✓</div><div class="m">餐后早走路降午餐峰<div class="s">效应 −18 mg/dL · 稳健</div></div><span class="badge L3">L3</span></div>
+        <div class="row"><div class="ic ok">✓</div><div class="m">睡前正念增深睡<div class="s">+12min · p≈0.03</div></div><span class="badge L3">L3</span></div>
+        <div class="row"><div class="ic no">✕</div><div class="m">咖啡因时间 → HRV<div class="s">效应不显著，未验证</div></div><span class="badge L1">无</span></div>
+        <div class="row"><div class="ic run">◷</div><div class="m">晚餐时间 → 晨起空腹血糖<div class="s">排队中 · 需 ≥14 天配对</div></div><span class="pill">待启动</span></div>
+      </div>
+    </div>
+    <div class="card tight">
+      <div class="narr">
+        <div class="by"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5 10.1 7.6z"/></svg>实验设计建议</div>
+        <p>"晚餐时间"这个排队实验，建议随机化 18:30 vs 19:30，各做 7 晚、交错排布。你已有 21 天偏晚的历史数据可当弱先验——能更快收敛。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-systems">
+    <div class="apphead">
+      <div><div class="eyebrow">系统体检</div><h1>四大系统</h1><div class="sub">指标 → 器官/系统 · 个人化 z 分数</div></div>
+    </div>
+    <div class="card">
+      <div class="sys">
+        <div class="sysic" style="background:var(--blue-50)">🫀</div>
+        <div class="info"><div class="n">代谢 Metabolic</div><div class="d">TIR 73% ↑ · CV 28% · 餐后峰受走路控制</div></div>
+        <svg class="sline" viewBox="0 0 54 22" aria-hidden="true"><polyline points="2,16 12,15 22,17 32,12 42,9 52,7" fill="none" stroke="#3f9f86" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="zscore"><div class="zv" style="color:#3f9f86">+0.3</div><div class="zk">稳定</div></div>
+      </div>
+      <div class="sys">
+        <div class="sysic" style="background:var(--blue-50)">❤️</div>
+        <div class="info"><div class="n">心血管 Cardiovascular</div><div class="d">静息心率 58 ↓ · VO₂max 39.7 ↑2.7 · 血氧 98%</div></div>
+        <svg class="sline" viewBox="0 0 54 22" aria-hidden="true"><polyline points="2,8 12,9 22,11 32,13 42,15 52,16" fill="none" stroke="#3f9f86" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="zscore"><div class="zv" style="color:#3f9f86">+0.5</div><div class="zk">向好</div></div>
+      </div>
+      <div class="sys">
+        <div class="sysic" style="background:var(--blue-50)">🧠</div>
+        <div class="info"><div class="n">恢复 / 神经 Recovery</div><div class="d">HRV 基线 +0.4 MAD · 睡眠 7h17m 均 · 深睡足</div></div>
+        <svg class="sline" viewBox="0 0 54 22" aria-hidden="true"><polyline points="2,14 12,10 22,13 32,9 42,11 52,8" fill="none" stroke="#588ce3" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="zscore"><div class="zv" style="color:#3a6fc4">+0.4</div><div class="zk">偏高</div></div>
+      </div>
+      <div class="sys">
+        <div class="sysic" style="background:var(--blue-50)">🦴</div>
+        <div class="info"><div class="n">肌骨 Musculoskeletal</div><div class="d">PT 依从本月 11/13 · 步数稳 · 负荷适中</div></div>
+        <svg class="sline" viewBox="0 0 54 22" aria-hidden="true"><polyline points="2,12 12,12 22,10 32,11 42,9 52,10" fill="none" stroke="#dd9f57" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="zscore"><div class="zv" style="color:#dd9f57">+0.1</div><div class="zk">达标</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div class="t"><span class="dot" style="background:var(--blue-600)"></span>月度拐点（变点检测）</div></div>
+      <div class="narr">
+        <div class="by"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>中性观察 · 非诊断</div>
+        <p>你的静息心率约 3 周前出现一次结构性下移（62 → 58 bpm），与恢复 PT 的时间吻合。通常是心血管适应的好信号——只是把时间线摆给你看。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div class="t"><span class="dot" style="background:var(--good)"></span>成本设计 · Token</div><div class="x">为什么这套不烧钱</div></div>
+      <div class="flow">
+        <span class="node local">本地 Python 算统计</span><span class="arrow">→</span>
+        <span class="node">紧凑 JSON ~1.5KB</span><span class="arrow">→</span>
+        <span class="node hl">Claude 只写叙事</span>
+      </div>
+      <div style="font-size:12px;color:var(--ink-soft);line-height:1.65;margin-top:10px">
+        基线、峰值、TIR、相关、变点、n-of-1 检验全在本地跑完，<b style="color:var(--ink)">绝不把原始 CGM 点发给 Claude</b>（一天 288 点会爆 token）。system prompt 走<b style="color:var(--ink)">缓存</b>，日报用 Haiku、周/月报才用 Sonnet。
+      </div>
+      <div class="strip" style="margin-top:13px">
+        <div class="metric"><div class="v">~1.5<small>k</small></div><div class="k">输入 token/日报</div><div class="d up">多数命中缓存</div></div>
+        <div class="metric"><div class="v">~600</div><div class="k">输出 token</div><div class="d flat">叙事+建议</div></div>
+        <div class="metric"><div class="v">~¢1</div><div class="k">单日成本</div><div class="d up">≈ $0.3/月</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-reports">
+    <div class="apphead">
+      <div><div class="eyebrow">报告</div><h1>日 · 周 · 月</h1><div class="sub">故事与因果，不是裸 dashboard</div></div>
+    </div>
+    <div class="sync" style="margin-bottom:14px"><span class="pulse"></span>已同步至 Notion · 今日日报 · 21:42 写入</div>
+    <div class="rep" onclick="openReport('daily')" role="button" tabindex="0">
+      <div class="sysic" style="background:var(--blue-50)">📄</div>
+      <div class="rt"><div class="a">每日身体简报 <span class="badge2">今天</span></div><div class="b">6月10日 周三 · 血糖故事 + 行为账本</div></div>
+      <span class="chev">›</span>
+    </div>
+    <div class="rep" onclick="openReport('weekly')" role="button" tabindex="0">
+      <div class="sysic" style="background:var(--blue-50)">📊</div>
+      <div class="rt"><div class="a">周报 · 第24周</div><div class="b">n-of-1 结果 + AGP + 滞后相关</div></div>
+      <span class="chev">›</span>
+    </div>
+    <div class="rep" onclick="openReport('monthly')" role="button" tabindex="0">
+      <div class="sysic" style="background:var(--blue-50)">🗓️</div>
+      <div class="rt"><div class="a">月报 · 5月</div><div class="b">趋势拐点 + 系统体检 + 给医生的问题</div></div>
+      <span class="chev">›</span>
+    </div>
+    <div class="docq" style="margin:6px 0 14px">
+      <div class="qh"><span>🩺</span>给医生的一个问题</div>
+      <q>"我近 30 天空腹血糖中位 105，但餐后 &lt;140 的时间只有 68%。以我现在的二甲双胍剂量和餐后模式，是否值得讨论餐时策略或服药时机？"</q>
+      <div class="src">附 14 天 AGP 图 · 为就诊准备，不替代医生</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div class="t"><span class="dot" style="background:#588ce3"></span>Notion 日报页 预览</div><div class="x">嵌入你的每日简报</div></div>
+      <div class="np">
+        <div class="ntitle">📄 每日身体简报 · 6月10日</div>
+        <div class="ncall">🫀 血糖：午餐峰 134 ✓ 餐后13分钟走路。今晚 HRV 预测偏高，恢复良好。TIR 73%（↑6%）。</div>
+        <div class="nchk"><span class="box on">✓</span> 健身</div>
+        <div class="nchk"><span class="box on">✓</span> 亲子活动</div>
+        <div class="nchk"><span class="box">　</span> 读书</div>
+        <div class="nchk"><span class="box on">✓</span> 没花钱</div>
+        <div class="nchk"><span class="box on">✓</span> 复盘</div>
+      </div>
+      <div style="font-size:11px;color:var(--ink-faint);margin-top:11px;line-height:1.55">同步方向：本地 DB 是唯一真相源 → 单向写 Notion 报告；只有你手填的「主观感受」回流。冲突用毫秒级时间戳兜底（Notion 时间戳只精确到分钟）。</div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="ovbar">
+      <button class="close" type="button" onclick="closeReport()">‹ 关闭</button>
+      <span style="font-size:12px;font-weight:800;color:var(--ink-soft)">HTML 报告</span>
+      <button class="exp2" type="button">导出 PDF</button>
+    </div>
+    <div class="report">
+      <div class="rtpl show" id="rep-daily">
+      <div class="rdate">每日身体简报</div>
+      <h1 class="rtitle">这是顺的一天</h1>
+      <div class="rstamp">2026年6月10日 周三 · 21:42 生成 · <span style="color:#3f9f86">✓ 已同步 Notion</span></div>
+      <div class="rsec">
+        <div class="rsh">今日故事</div>
+        <p class="story">午餐后你在第 13 分钟出门，沿 Cary Park Lake 走了 15 分钟。血糖峰停在 134——比你久坐的日子低了约 22 个点。晚餐分量减半，蔬菜先行，夜里血糖几乎是一条直线。神经系统这边，HRV 在往恢复方向走，周三 PT 也按时完成。没有需要担心的地方，只有值得保持的节奏。</p>
+      </div>
+      <div class="divider"></div>
+      <div class="rsec">
+        <div class="rsh">血糖曲线</div>
+        <svg id="gchart2" viewBox="0 0 340 168" width="100%" style="display:block" role="img" aria-label="血糖曲线"></svg>
+        <div style="display:flex;gap:14px;justify-content:center;font-size:11px;color:var(--ink-soft);font-weight:600;margin-top:4px">
+          <span>🥗 午餐峰 <b style="color:#3f9f86">134 ✓</b></span>
+          <span>🚶 走路 12:43</span>
+          <span>🍽️ 晚餐峰 128</span>
+        </div>
+      </div>
+      <div class="rsec">
+        <div class="rsh">行为 → 身体 账本</div>
+        <div class="ledger" style="font-size:13px">
+          <div class="lcol">
+            <div class="col-h">行为</div>
+            <div class="lrow"><span class="tm">12:30</span> 午餐 蔬菜→蛋白</div>
+            <div class="lrow hit"><span class="tm">12:43</span> 餐后13分钟走路 ✓</div>
+            <div class="lrow"><span class="tm">20:00</span> PT 周三组</div>
+          </div>
+          <div class="lcol r">
+            <div class="col-h">身体</div>
+            <div class="lrow">峰 <b>134</b> &lt;140 ✓</div>
+            <div class="lrow">回基线快 · AUC 低</div>
+            <div class="lrow">依从 3/3</div>
+          </div>
+        </div>
+      </div>
+      <div class="rsec">
+        <div class="rsh">今日新模式 <span class="badge L2" style="margin-left:auto">L2</span></div>
+        <p class="story" style="font-size:14.5px">餐后12–15分钟内走路的日子，午餐峰平均低 22 mg/dL（n=14 vs 9）。相关非因果——已排进 n-of-1 验证，目前第 7/10 天，效应 −18 稳健。</p>
+      </div>
+      <div class="rsec">
+        <div class="rsh">给医生的一个问题</div>
+        <p class="story" style="font-size:14.5px">空腹血糖中位 105，但餐后 &lt;140 时间仅 68%。以现剂量是否值得讨论餐时策略或服药时机？（附 14 天 AGP）</p>
+      </div>
+      </div>
+
+      <div class="rtpl" id="rep-weekly">
+      <div class="rdate">周报 · 第 24 周</div>
+      <h1 class="rtitle">走路这件事，<br>在你身上成立了</h1>
+      <div class="rstamp">2026年6月2日–6月8日 · 周日 21:00 生成 · <span style="color:#3f9f86">✓ 已同步 Notion</span></div>
+      <div class="rsec">
+        <div class="rsh">本周故事</div>
+        <p class="story">这周最重要的一条：餐后早走路的 n-of-1 实验跑满了，午餐峰平均压低 18 个点，达标天数从 3 升到 8。这不再是"看起来有用"，而是你身上被验证过的因果。代谢这边稳中向好，TIR 涨到 71%；唯一值得留意的是周中两次晚于 19 点的训练，把那两晚的 HRV 拉低了一点点——不影响大局，但下周可以试着把训练挪早。</p>
+      </div>
+      <div class="divider"></div>
+      <div class="rsec">
+        <div class="rsh">在范围内的时间 · TIR</div>
+        <div class="tirgrid">
+          <svg class="ring" id="tirring" viewBox="0 0 100 100" role="img" aria-label="TIR 环形图"></svg>
+          <div class="tirstats">
+            <div class="ts"><span class="sw" style="background:#3f9f86"></span><b>71%</b> 在范围 70–140 <span style="color:#3f9f86;font-weight:800">↑6%</span></div>
+            <div class="ts"><span class="sw" style="background:#dd9f57"></span><b>24%</b> 偏高 140–180</div>
+            <div class="ts"><span class="sw" style="background:#d57b6c"></span><b>5%</b> 高 &gt;180</div>
+            <div class="ts" style="margin-top:3px;color:var(--ink-faint)">CV 27% · 平均 118 mg/dL</div>
+          </div>
+        </div>
+      </div>
+      <div class="rsec">
+        <div class="rsh">14 天 AGP · 一天的样子叠起来</div>
+        <svg id="agp" viewBox="0 0 340 150" width="100%" style="display:block" role="img" aria-label="AGP 图"></svg>
+        <div style="text-align:center;font-size:10.5px;color:var(--ink-faint);font-weight:600;margin-top:2px">深线=中位 · 浅带=25–75% · 虚线=140 目标</div>
+      </div>
+      <div class="rsec">
+        <div class="rsh">n-of-1 结果 · 餐后走路时机 <span class="badge L3" style="margin-left:auto">L3 已验证</span></div>
+        <div class="nof1" id="nof1bars"></div>
+        <div class="nof1-tag">差值 −18 mg/dL · 95% CI 9–27 · 配对 p≈0.01</div>
+      </div>
+      <div class="rsec">
+        <div class="rsh">本周滞后相关</div>
+        <div class="lagrow"><span class="ln">晚练 &gt;19:00 → 当晚 HRV</span><span class="lv" style="color:#d57b6c">−8%</span><span class="lg">滞后 当晚</span></div>
+        <div class="lagrow"><span class="ln">睡前正念 → 深睡</span><span class="lv" style="color:#3f9f86">+12min</span><span class="lg">滞后 当晚</span></div>
+        <div class="lagrow"><span class="ln">晚餐偏晚 → 晨起空腹</span><span class="lv" style="color:#dd9f57">+6</span><span class="lg">滞后 次晨</span></div>
+      </div>
+      <div class="rsec">
+        <div class="rsh">下周一个建议</div>
+        <p class="story" style="font-size:14.5px">把周三训练从 20:00 挪到 17:00，连做两周——验证晚练对 HRV 的影响是不是真的。系统已为你排好这个实验。</p>
+      </div>
+      </div>
+
+      <div class="rtpl" id="rep-monthly">
+      <div class="rdate">月报 · 5月</div>
+      <h1 class="rtitle">心率悄悄<br>下了一个台阶</h1>
+      <div class="rstamp">2026年5月1日–5月31日 · 月末生成 · <span style="color:#3f9f86">✓ 已同步 Notion</span></div>
+      <div class="rsec">
+        <div class="rsh">本月故事</div>
+        <p class="story">这个月身体最实在的变化，是静息心率在中旬出现了一次结构性下移——从 62 降到 58，并稳住了。时间上正好对上你恢复 PT 的那周，通常是心血管在适应训练的好信号。代谢和恢复两个系统都在缓慢向好，肌骨依从达标。没有需要担心的拐点，有一个值得带去问医生的问题。</p>
+      </div>
+      <div class="divider"></div>
+      <div class="rsec">
+        <div class="rsh">趋势拐点 · 静息心率（变点检测）</div>
+        <div class="cpwrap"><svg id="trendrhr" viewBox="0 0 340 140" width="100%" style="display:block" role="img" aria-label="静息心率趋势"></svg></div>
+        <span class="cplabel">📍 5月14日 检测到结构性下移 −4 bpm</span>
+      </div>
+      <div class="rsec">
+        <div class="rsh">四大系统 · 本月体检</div>
+        <div class="msys"><div class="mi">🫀</div><div class="mn">代谢 Metabolic<span>TIR 月均 69% ↑ · 餐后峰受控</span></div><div class="mz" style="color:#3f9f86">+0.3</div></div>
+        <div class="msys"><div class="mi">❤️</div><div class="mn">心血管 Cardiovascular<span>静息心率 −4 · VO₂max +2.7</span></div><div class="mz" style="color:#3f9f86">+0.5</div></div>
+        <div class="msys"><div class="mi">🧠</div><div class="mn">恢复 / 神经 Recovery<span>HRV 基线 +0.4 · 睡眠稳定</span></div><div class="mz" style="color:#3a6fc4">+0.4</div></div>
+        <div class="msys"><div class="mi">🦴</div><div class="mn">肌骨 Musculoskeletal<span>PT 依从 11/13 · 负荷适中</span></div><div class="mz" style="color:#dd9f57">+0.1</div></div>
+      </div>
+      <div class="rsec">
+        <div class="rsh">本月累积证据</div>
+        <div class="lagrow"><span class="ln">✓ 餐后早走路降午餐峰</span><span class="lg" style="color:#3f9f86;background:#e3f2ec">已验证 L3</span></div>
+        <div class="lagrow"><span class="ln">✓ 睡前正念增深睡</span><span class="lg" style="color:#3f9f86;background:#e3f2ec">已验证 L3</span></div>
+        <div class="lagrow"><span class="ln">◷ 晚餐时间 → 晨起空腹</span><span class="lg">排队中</span></div>
+        <div class="lagrow"><span class="ln">✕ 咖啡因时间 → HRV</span><span class="lg">未通过</span></div>
+      </div>
+      <div class="rsec">
+        <div class="rsh">给医生的一个问题</div>
+        <div class="docq" style="margin-top:2px">
+          <q>"近 30 天空腹血糖中位 105，餐后 &lt;140 的时间约 68%。以我目前的二甲双胍剂量和餐后模式，是否值得讨论餐时策略或服药时机？"</q>
+          <div class="src">附 14 天 AGP + 本月静息心率拐点图 · 为就诊准备，不替代医生</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab on" type="button" data-s="today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>今日
+    </button>
+    <button class="tab" type="button" data-s="patterns">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 10.5l7-3M8.5 13.5l7 3"/></svg>关联
+    </button>
+    <button class="tab" type="button" data-s="experiments">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/></svg>实验
+    </button>
+    <button class="tab" type="button" data-s="systems">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>系统
+    </button>
+    <button class="tab" type="button" data-s="reports">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 001 1h4"/><path d="M5 3h9l5 5v11a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M8 13h8M8 17h5"/></svg>报告
+    </button>
+    <div class="homebar"></div>
+  </nav>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+(function tickClock(){
+  var el=document.getElementById('clock');
+  if(!el||document.body.classList.contains('capacitor-native'))return;
+  function upd(){
+    var d=new Date();
+    el.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  }
+  upd(); setInterval(upd,30000);
+})();
+</script>
+</body>
+</html>
